@@ -1,0 +1,72 @@
+[
+    {
+        "id": 1,
+        "name": "Ashlin Jose",
+        "age": 20,
+        "gender": "Female",
+        "condition": "Anxiety"
+    },
+    {
+        "id": 2,
+        "name": "John Mathew",
+        "age": 25,
+        "gender": "Male",
+        "condition": "Depression"
+    },
+    {
+        "id": 3,
+        "name": "Anna Thomas",
+        "age": 22,
+        "gender": "Female",
+        "condition": "Stress"
+    },
+    {
+        "id": 4,
+        "name": "Rahul Nair",
+        "age": 30,
+        "gender": "Male",
+        "condition": "Insomnia"
+    },
+    {
+        "id": 5,
+        "name": "Neha Sharma",
+        "age": 28,
+        "gender": "Female",
+        "condition": "Anxiety"
+    },
+    {
+        "id": 6,
+        "name": "Arjun Kumar",
+        "age": 35,
+        "gender": "Male",
+        "condition": "PTSD"
+    },
+    {
+        "id": 7,
+        "name": "Sneha Menon",
+        "age": 24,
+        "gender": "Female",
+        "condition": "Stress"
+    },
+    {
+        "id": 8,
+        "name": "David Paul",
+        "age": 32,
+        "gender": "Male",
+        "condition": "Depression"
+    },
+    {
+        "id": 9,
+        "name": "Maria George",
+        "age": 27,
+        "gender": "Female",
+        "condition": "Anxiety"
+    },
+    {
+        "id": 10,
+        "name": "Kevin Joseph",
+        "age": 29,
+        "gender": "Male",
+        "condition": "Burnout"
+    }
+]
