@@ -21,20 +21,12 @@ from validators import (
 )
 
 
-# ==========================================================
-# PAGE CONFIGURATION
-# ==========================================================
-
 st.set_page_config(
     page_title="MindCare AI",
     page_icon="🧠",
     layout="wide"
 )
 
-
-# ==========================================================
-# APPLICATION TITLE
-# ==========================================================
 
 st.title("🧠 MindCare AI")
 
@@ -47,9 +39,6 @@ text-file handling.
 """)
 
 
-# ==========================================================
-# SIDEBAR NAVIGATION
-# ==========================================================
 
 st.sidebar.title("🧠 MindCare AI")
 
@@ -69,10 +58,6 @@ option = st.sidebar.radio(
     ]
 )
 
-
-# ==========================================================
-# HOME
-# ==========================================================
 
 if option == "Home":
 
@@ -117,9 +102,6 @@ if option == "Home":
     )
 
 
-# ==========================================================
-# ADD PATIENT
-# ==========================================================
 
 elif option == "Add Patient":
 
@@ -193,9 +175,7 @@ elif option == "Add Patient":
 
         try:
 
-            # -----------------------------------------
-            # INPUT VALIDATION
-            # -----------------------------------------
+            
 
             validate_patient_id(
                 patient_id.strip()
@@ -222,9 +202,7 @@ elif option == "Add Patient":
                 visit_date.strip()
             )
 
-            # -----------------------------------------
-            # DUPLICATE ID CHECK
-            # -----------------------------------------
+          
 
             existing_patient = search_record(
                 patient_id.strip()
@@ -283,11 +261,6 @@ elif option == "Add Patient":
                 f"❌ Unexpected Error: {error}"
             )
 
-
-# ==========================================================
-# VIEW PATIENTS
-# ==========================================================
-
 elif option == "View Patients":
 
     st.header("📋 Patient Records")
@@ -343,10 +316,6 @@ elif option == "View Patients":
             f"❌ Unable to read records: {error}"
         )
 
-
-# ==========================================================
-# SEARCH PATIENT
-# ==========================================================
 
 elif option == "Search Patient":
 
@@ -458,10 +427,6 @@ elif option == "Search Patient":
             )
 
 
-# ==========================================================
-# UPDATE PATIENT
-# ==========================================================
-
 elif option == "Update Patient":
 
     st.header("✏️ Update Patient")
@@ -528,9 +493,6 @@ elif option == "Update Patient":
 
         try:
 
-            # -----------------------------------------
-            # VALIDATION
-            # -----------------------------------------
 
             validate_patient_id(
                 patient_id.strip()
@@ -552,9 +514,6 @@ elif option == "Update Patient":
                 visit_date.strip()
             )
 
-            # -----------------------------------------
-            # CHECK WHETHER PATIENT EXISTS
-            # -----------------------------------------
 
             existing_patient = search_record(
                 patient_id.strip()
@@ -608,10 +567,6 @@ elif option == "Update Patient":
                 f"❌ Update Error: {error}"
             )
 
-
-# ==========================================================
-# DELETE PATIENT
-# ==========================================================
 
 elif option == "Delete Patient":
 
@@ -674,10 +629,6 @@ elif option == "Delete Patient":
                 )
 
 
-# ==========================================================
-# BACKUP DATA
-# ==========================================================
-
 elif option == "Backup Data":
 
     st.header("💾 Backup Patient Data")
@@ -721,20 +672,335 @@ elif option == "Backup Data":
             )
 
 
-# ==========================================================
-# FILE OPERATIONS
-# ==========================================================
 
 elif option == "File Operations":
 
     st.header("📁 File Handling Demonstration")
 
     st.write(
-        """
-        This section demonstrates the file opening modes
-        and file handling methods required for the program.
-        """
+        "This section demonstrates the file opening modes and file handling methods required for the program."
     )
+
+    st.subheader("1️⃣ Create File — `w` Mode")
+
+    st.write(
+        "Creates or overwrites the patient data file."
+    )
+
+    if st.button("Create / Reset Patient File"):
+
+        try:
+
+            success, message = create_file()
+
+            if success:
+
+                st.success(message)
+
+            else:
+
+                st.error(message)
+
+        except Exception as error:
+
+            st.error(f"❌ Error: {error}")
+
+    st.divider()
+
+    st.subheader("2️⃣ Read File — `r` Mode")
+
+    if st.button("Read All Patient Records"):
+
+        try:
+
+            records = read_records()
+
+            if records:
+
+                st.success(
+                    f"Successfully read {len(records)} record(s)."
+                )
+
+                columns = [
+                    "Patient ID",
+                    "Name",
+                    "Age",
+                    "Gender",
+                    "Email",
+                    "Phone",
+                    "Condition",
+                    "Visit Date"
+                ]
+
+                data = []
+
+                for record in records:
+
+                    if len(record) == 8:
+
+                        data.append(
+                            dict(
+                                zip(columns, record)
+                            )
+                        )
+
+                st.dataframe(
+                    data,
+                    use_container_width=True,
+                    hide_index=True
+                )
+
+            else:
+
+                st.warning("No records available.")
+
+        except Exception as error:
+
+            st.error(f"❌ Error: {error}")
+
+    st.divider()
+
+    st.subheader("3️⃣ `readline()` Demonstration")
+
+    if st.button("Read First Patient"):
+
+        try:
+
+            record = read_first_record()
+
+            if record:
+
+                st.success("First record retrieved:")
+
+                st.write(record)
+
+            else:
+
+                st.warning("No records available.")
+
+        except Exception as error:
+
+            st.error(f"❌ Error: {error}")
+
+    st.divider()
+
+    st.subheader("4️⃣ `a` Mode — Append Record")
+
+    if st.button("Demonstrate Append"):
+
+        try:
+
+            sample_record = [
+                "P999",
+                "Demo Patient",
+                25,
+                "Other",
+                "demo@gmail.com",
+                "9876543210",
+                "Stress",
+                "10-08-2026"
+            ]
+
+            existing = search_record("P999")
+
+            if existing:
+
+                st.info("Demo record P999 already exists.")
+
+            else:
+
+                success, message = append_record(sample_record)
+
+                if success:
+
+                    st.success(message)
+
+                else:
+
+                    st.error(message)
+
+        except Exception as error:
+
+            st.error(f"❌ Error: {error}")
+
+    st.divider()
+
+    st.subheader("5️⃣ `w+` Mode Demonstration")
+
+    if st.button("Run w+ Demonstration"):
+
+        try:
+
+            result = demonstrate_w_plus()
+
+            st.success(f"Result: {result}")
+
+        except Exception as error:
+
+            st.error(f"❌ Error: {error}")
+
+    st.divider()
+
+    st.subheader("6️⃣ File Pointer Demonstration")
+
+    if st.button("Demonstrate seek() and tell()"):
+
+        try:
+
+            with open("patients.txt", "r") as file:
+
+                initial_position = file.tell()
+
+                first_line = file.readline()
+
+                after_read_position = file.tell()
+
+                file.seek(0)
+
+                reset_position = file.tell()
+
+            st.success("seek() and tell() demonstrated successfully.")
+
+            st.write(
+                f"Initial position: {initial_position}"
+            )
+
+            st.write(
+                f"Position after readline(): {after_read_position}"
+            )
+
+            st.write(
+                f"Position after seek(0): {reset_position}"
+            )
+
+            st.write(
+                f"First line: {first_line}"
+            )
+
+        except Exception as error:
+
+            st.error(f"❌ Error: {error}")
+
+    st.divider()
+
+    st.subheader("7️⃣ `write()` and `writelines()` Demonstration")
+
+    if st.button("Demonstrate write() and writelines()"):
+
+        try:
+
+            demo_file = "file_methods_demo.txt"
+
+            with open(demo_file, "w") as file:
+
+                file.write("MindCare AI File Handling\n")
+
+            with open(demo_file, "a") as file:
+
+                file.writelines(
+                    [
+                        "Patient record demonstration\n",
+                        "File handling methods demonstration\n"
+                    ]
+                )
+
+            with open(demo_file, "r") as file:
+
+                content = file.read()
+
+            st.success(
+                "write() and writelines() demonstrated successfully."
+            )
+
+            st.text(content)
+
+        except Exception as error:
+
+            st.error(f"❌ Error: {error}")
+
+    st.divider()
+
+    st.subheader("8️⃣ `r+` Mode Demonstration")
+
+    if st.button("Demonstrate r+ Mode"):
+
+        try:
+
+            demo_file = "rplus_demo.txt"
+
+            with open(demo_file, "w") as file:
+
+                file.write("MindCare AI")
+
+            with open(demo_file, "r+") as file:
+
+                original = file.read()
+
+                file.seek(0)
+
+                file.write("MindCare")
+
+                file.seek(0)
+
+                updated = file.read()
+
+            st.success(
+                "r+ mode demonstrated successfully."
+            )
+
+            st.write(
+                f"Original content: {original}"
+            )
+
+            st.write(
+                f"Updated content: {updated}"
+            )
+
+        except Exception as error:
+
+            st.error(f"❌ Error: {error}")
+
+    st.divider()
+
+    st.subheader("9️⃣ File Handling Methods")
+
+    st.write(
+        "read() → Reads complete file content"
+    )
+
+    st.write(
+        "readline() → Reads one line"
+    )
+
+    st.write(
+        "readlines() → Reads all lines"
+    )
+
+    st.write(
+        "write() → Writes a string"
+    )
+
+    st.write(
+        "writelines() → Writes multiple lines"
+    )
+
+    st.write(
+        "seek() → Moves the file pointer"
+    )
+
+    st.write(
+        "tell() → Returns the current file pointer position"
+    )
+
+    st.write(
+        "close() → Closes the file"
+    )
+
+    st.success(
+        "All required file opening modes and file handling methods are demonstrated in this section."
+    )
+
+
 elif option == "Wellness Insights":
 
     st.header("📊 Mental Wellness Insights")
@@ -751,34 +1017,18 @@ elif option == "Wellness Insights":
 
         else:
 
-            # -----------------------------------------
-            # TOTAL PATIENTS
-            # -----------------------------------------
 
             total_patients = len(records)
-
-
-            # -----------------------------------------
-            # COUNT CONDITIONS
-            # -----------------------------------------
 
             condition_counts = {}
 
             for patient in records:
-
-                # Condition is the 7th field
-                # Index: 6
 
                 condition = patient[6]
 
                 condition_counts[condition] = (
                     condition_counts.get(condition, 0) + 1
                 )
-
-
-            # -----------------------------------------
-            # STATISTICS
-            # -----------------------------------------
 
             st.subheader("📋 Patient Statistics")
 
@@ -816,11 +1066,6 @@ elif option == "Wellness Insights":
 
             st.divider()
 
-
-            # -----------------------------------------
-            # BAR CHART
-            # -----------------------------------------
-
             st.subheader(
                 "🧠 Mental Wellness Condition Distribution"
             )
@@ -832,10 +1077,6 @@ elif option == "Wellness Insights":
 
             st.divider()
 
-
-            # -----------------------------------------
-            # CONDITION SUMMARY
-            # -----------------------------------------
 
             st.subheader(
                 "📊 Condition Summary"
@@ -900,144 +1141,3 @@ elif option == "Daily Wellness Tip":
         )
 
         st.balloons()   
-    # ------------------------------------------------------
-    # CREATE FILE - w MODE
-    # ------------------------------------------------------
-
-    st.subheader("1️⃣ Create File — `w` Mode")
-
-    st.write(
-        "Creates or overwrites the patient data file."
-    )
-
-    if st.button(
-        "Create / Reset Patient File"
-    ):
-
-        try:
-
-            success, message = create_file()
-
-            if success:
-
-                st.success(
-                    message
-                )
-
-            else:
-
-                st.error(
-                    message
-                )
-
-        except Exception as error:
-
-            st.error(
-                f"❌ Error: {error}"
-            )
-
-
-    st.divider()
-
-
-    # ------------------------------------------------------
-    # READLINE
-    # ------------------------------------------------------
-
-    st.subheader("2️⃣ `readline()` Demonstration")
-
-    if st.button(
-        "Read First Patient"
-    ):
-
-        try:
-
-            record = read_first_record()
-
-            if record:
-
-                st.success(
-                    "First record retrieved:"
-                )
-
-                st.write(record)
-
-            else:
-
-                st.warning(
-                    "No records available."
-                )
-
-        except Exception as error:
-
-            st.error(
-                f"❌ Error: {error}"
-            )
-
-
-    st.divider()
-
-
-    # ------------------------------------------------------
-    # w+ MODE
-    # ------------------------------------------------------
-
-    st.subheader("3️⃣ `w+` Mode Demonstration")
-
-    if st.button(
-        "Run w+ Demonstration"
-    ):
-
-        try:
-
-            result = demonstrate_w_plus()
-
-            st.success(
-                f"Result: {result}"
-            )
-
-        except Exception as error:
-
-            st.error(
-                f"❌ Error: {error}"
-            )
-
-
-    st.divider()
-
-
-    # ------------------------------------------------------
-    # FILE METHODS
-    # ------------------------------------------------------
-
-    st.subheader(
-        "4️⃣ File Handling Methods Used"
-    )
-
-    st.markdown(
-        """
-        **Opening Modes**
-
-        - `w` → Create/overwrite file
-        - `r` → Read file
-        - `a` → Append records
-        - `r+` → Read and update file
-        - `w+` → Write and read file
-
-        **File Methods**
-
-        - `read()` → Reads complete file content
-        - `readline()` → Reads one line
-        - `readlines()` → Reads all lines
-        - `write()` → Writes a string
-        - `writelines()` → Writes multiple lines
-        - `seek()` → Moves file pointer
-        - `tell()` → Returns file pointer position
-        - `close()` → Closes the file
-        """
-    )
-
-    st.info(
-        "The application uses `with open(...)`, "
-        "so files are automatically closed after operations."
-    )
